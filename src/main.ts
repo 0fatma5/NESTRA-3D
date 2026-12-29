@@ -65,9 +65,9 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.autoClear=false;
 renderer.domElement.className='shared-renderer';renderer.domElement.setAttribute('aria-hidden','true');document.body.append(renderer.domElement);
 const scene=new THREE.Scene();
-const views=slots.map(slot=>{
- const camera=new THREE.PerspectiveCamera(34,1,.1,60);camera.position.set(5.1,3.6,6.6);
- const controls=new OrbitControls(camera,slot);controls.target.set(0,1.33,0);controls.enablePan=false;controls.enableZoom=false;controls.enableDamping=true;controls.dampingFactor=.09;controls.minPolarAngle=.48;controls.maxPolarAngle=1.65;controls.rotateSpeed=.65;controls.update();controls.saveState();
+const views=slots.map((slot,index)=>{
+ const camera=new THREE.PerspectiveCamera(34,1,.1,60);camera.position.set(5.1,index===1?3.9:3.6,6.6);
+ const controls=new OrbitControls(camera,slot);controls.target.set(0,index===1?1.62:1.33,0);controls.enablePan=false;controls.enableZoom=false;controls.enableDamping=true;controls.dampingFactor=.09;controls.minPolarAngle=.48;controls.maxPolarAngle=1.65;controls.rotateSpeed=.65;controls.update();controls.saveState();
  return {slot,camera,controls};
 });
 const envGen=new THREE.PMREMGenerator(renderer);const room=new RoomEnvironment();scene.environment=envGen.fromScene(room,.05).texture;room.dispose();envGen.dispose();
